@@ -2,7 +2,7 @@
 title: "力扣第 1 题 —— 交替合并字符串"
 date: 2026-11-25T08:45:00+08:00
 draft: true
-description: "力扣刷题记录：交替合并字符串"
+description: "交替合并字符串"
 toc: true
 tocOpen: false
 tags: ["leetcode"]

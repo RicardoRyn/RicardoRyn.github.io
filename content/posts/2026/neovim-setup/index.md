@@ -47,9 +47,12 @@ tags: ["nvim"]
 补全（`mini.completion` 加 `mini.snippets`）是懒加载的，等第一个普通文件 buffer 出现才初始化。
 见 `lua/config/completion.lua`。
 
-> 喂，前面可是地狱啊！（指查看 nvim 启动时间）
+<details>
+<summary> 喂，前面可是地狱啊！（指查看 nvim 启动时间） </summary>
 
-自定义命令 `:StartupTime` 本身不计时，而是会读出 `nvim --startuptime <log_file>` 写下的日志，报告最后一条 `--- NVIM STARTED ---` 对应的时间。
+内置 `:StartupTime` 命令用于查看 nvim 启动时间。
+
+`:StartupTime` 本身不计时，而是会读出 `nvim --startuptime <log_file>` 写下的日志，报告最后一条 `--- NVIM STARTED ---` 对应的时间。
 所以你得先用 `--startuptime` 参数启动 nvim，或者通过 `NVIM_STARTUP_LOG` 把日志路径告诉它。
 
 每次手敲 `nvim --startuptime <log_file>` 太麻烦，可以在 `.bashrc` 里把 `nvim` 包一层，让每次启动都自动带上日志，退出后再把日志清掉：
@@ -68,6 +71,10 @@ function nvim() {
 
 > 你完全可以无视启动速度，一辈子都用不到 `:StartupTime` 命令。
 > 至少该配置在我日常使用中的启动速度完全可以接受。
+>
+> 一旦和启动时间较劲，你都周末就没有了。:(
+
+</details>
 
 ### Treesitter
 
