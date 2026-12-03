@@ -1,5 +1,5 @@
 ---
-title: "Neovim 插件 —— Catppuccin"
+title: "Neovim 插件 —— catppuccin/nvim"
 date: 2026-11-23T18:45:00+08:00
 draft: false
 description: "Catppuccin 是一套柔和协调的粉彩配色主题，为 Neovim、终端及众多开发工具提供统一的视觉风格。"

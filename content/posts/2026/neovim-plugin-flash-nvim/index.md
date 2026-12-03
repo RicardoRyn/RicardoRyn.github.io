@@ -1,5 +1,5 @@
 ---
-title: "Neovim 插件 —— flash.nvim"
+title: "Neovim 插件 —— folke/flash.nvim"
 date: 2026-12-03T18:18:38+08:00
 draft: false
 description:
