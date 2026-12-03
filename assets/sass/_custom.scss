@@ -1,3 +1,5 @@
+@use "sass:list";
+
 button#mode {
   background: transparent;
   border: 0;
@@ -125,9 +127,9 @@ $ansi-dark-bg: (#11111b, #f38ba8, #a6e3a1, #f9e2af, #89b4fa, #f5c2e7, #94e2d5, #
                 #585b70, #eba0ac, #a6e3a1, #f9e2af, #89b4fa, #cba6f7, #89dceb, #313244);
 
 @mixin ansi-colors($foreground, $background) {
-  @for $slot from 1 through length($foreground) {
-    .c#{$slot - 1} { color: nth($foreground, $slot); }
-    .bg#{$slot - 1} { background-color: nth($background, $slot); }
+  @for $slot from 1 through list.length($foreground) {
+    .c#{$slot - 1} { color: list.nth($foreground, $slot); }
+    .bg#{$slot - 1} { background-color: list.nth($background, $slot); }
   }
 }
 

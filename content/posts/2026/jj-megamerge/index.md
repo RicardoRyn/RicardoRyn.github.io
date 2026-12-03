@@ -6,6 +6,7 @@ description: "翻译自 Isaac Corbrey：用一个 octopus merge 把所有在做�
 toc: true
 tocOpen: false
 tags: ["jj"]
+math: false
 ---
 
 megamerge 是 jj 的一种工作流。

@@ -6,6 +6,7 @@ description: "一套跑在 Neovim 0.12 上的配置：vim.pack 管插件、懒�
 toc: true
 tocOpen: false
 tags: ["nvim"]
+math: false
 ---
 
 我的 Neovim 配置经历了三次构建：

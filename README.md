@@ -98,7 +98,7 @@ jj 只需追踪 `*.ansi.htmlfrag` 文件。
 
 ```yaml
 ---
-title: '文章标题'
+title: "文章标题"
 math: true
 ---
 ```
@@ -112,3 +112,19 @@ math: true
 推送后 GitHub Actions 会自动构建并发布。
 
 首次部署前需要在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+
+## 视频转换
+
+```bash
+ffmpeg -i demo.mov \
+  -c:v libx264 -crf 23 -preset slow \
+  -pix_fmt yuv420p \
+  -c:a aac -b:a 128k \
+  -movflags +faststart \
+  demo.mp4
+
+ffmpeg -i demo.mov \
+  -c:v libvpx-vp9 -crf 30 -b:v 0 \
+  -c:a libopus -b:a 128k \
+  demo.webm
+```
