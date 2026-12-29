@@ -22,7 +22,7 @@ math: false
 **Catppuccin（猫布奇）**，简单来说，是一套配色主题。
 复杂点说，是一套统一的颜色规范，已经被移植到大量应用程序、编辑器、终端和桌面环境中。
 
-> 几乎就没有不支持猫布奇主题的程序了吧？点名批评 rex。
+> 几乎就没有不支持猫布奇主题的程序了吧？点名批评 Rex。
 
 名字来源于咖啡。
 Cappuccino，卡布奇诺？又多了一个不得不用的理由。
@@ -44,7 +44,7 @@ Cappuccino，卡布奇诺？又多了一个不得不用的理由。
 
 ```
 
-仓库默认名字是 `nvim`，还是改成 `catppuccin` 做区分吧。
+仓库的默认名称是 `nvim`，还是改成 `catppuccin` 做区分吧。
 
 ```lua
 -- plugin/catppuccin.lua
@@ -71,18 +71,18 @@ require("mini.misc").safely("now", function()
 end)
 ```
 
-该插件可以根据系统环境自动切换深浅色主题。比如我的设定为：
+该插件可以根据系统环境自动切换深浅色主题。比如，我的设置如下：
 
 - 浅色为 Latte
-- 深色为 Mocha（还可以换成 Frappe 或者 Macchiato）
+- 深色为 Mocha（还可以换成 Frappé 或者 Macchiato）
 
-可以设置透明背景，但我觉得透明背景看的时间长了比较累，还是禁用了。
+插件也支持透明背景，但我觉得看久了眼睛累，就把它关了。
 
 catppuccin/nvim 为大量 nvim 插件提供了集成功能。
-涉及的插件列表：[lua/catppuccin/groups/integrations/](https://github.com/catppuccin/nvim/tree/main/lua/catppuccin/groups/integrations)
+涉及的插件列表：[lua/catppuccin/groups/integrations/](https://github.com/catppuccin/nvim/tree/main/lua/catppuccin/groups/integrations)。
 
-作为整个 nvim 最基础的核心插件之一，我没有为它设置懒加载选项。
-保证它优先加载，也为其他插件的配色稳定提供基础。
+Catppuccin 是我这套 nvim 配置的核心插件之一，所以我没有为它启用懒加载。
+让它优先加载，其他插件就能在初始化时用上它的配色。
 
 Latte 配色下，当前行的高亮效果较差，与背景色的对比度不足，有时难以辨认。
 为提高当前行的可见性，我将其高亮颜色自定义为 `#dddddd`。

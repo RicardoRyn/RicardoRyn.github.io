@@ -32,7 +32,7 @@ math: false
 已安装但当前配置不再声明的插件，会被视为孤儿插件，并在下一次启动 nvim 时被自动删除。
 
 若只是暂时停用某个插件，但仍希望将其保留在磁盘上，可以把它写进 `disabled_specs`。
-这些条目不会被加载，但仍受保护而不会被当作孤儿插件删除。
+这些插件不会被加载，也不会被当作孤儿插件删除。
 
 | 命令                     | 快捷键       | 作用                    |
 | ------------------------ | ------------ | ----------------------- |
@@ -71,20 +71,20 @@ function nvim() {
 ```
 
 > 你完全可以无视启动速度，一辈子都用不到 `:StartupTime` 命令。
-> 至少该配置在我日常使用中的启动速度完全可以接受。
+> 至少在日常使用中，这套配置的启动速度我完全可以接受。
 >
-> 一旦和启动时间较劲，你都周末就没有了。:(
+> 一旦跟启动时间较起劲来，你的周末就没有了。:(
 
 </details>
 
 ### Treesitter
 
-本配置使用 [`nvim-treesitter`](https://github.com/nvim-treesitter/nvim-treesitter)管理 Tree-sitter 语言解析器及其 queries，
+本配置使用 [`nvim-treesitter`](https://github.com/nvim-treesitter/nvim-treesitter) 管理 Tree-sitter 语言解析器及其 queries，
 为 nvim 提供基于语法树的编辑功能。
 安装语言解析器需要使用 [tree-sitter-cli](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md) 进行构建。
 请确保已安装该命令行工具，并将其加入 PATH。
 
-如果你使用cargo，可以：
+如果你使用 Cargo，可以执行以下命令：
 
 ```bash
 cargo install --locked tree-sitter-cli # build it from source
@@ -110,7 +110,7 @@ cargo binstall tree-sitter-cli # with cargo-binstall
 ### 自定义模块
 
 有些需求太小，不值得引入一个过重的插件。
-这类功能自己写（向AI许愿），逻辑更简单：
+这类功能自己写（向 AI 许愿），逻辑更简单：
 
 | 模块             | 说明                                                                                          |
 | ---------------- | --------------------------------------------------------------------------------------------- |
@@ -132,18 +132,18 @@ cargo binstall tree-sitter-cli # with cargo-binstall
 >
 > `mini_nvim` 也有大量对 `mini.pick` 的扩展配置，但是我不用 `mini.pick` 辣，白写这么多。
 
-### 兼容 VSCode
+### 兼容 VS Code {#兼容-vscode}
 
-配置支持通过 [VSCode Neovim](https://github.com/vscode-neovim/vscode-neovim) 在 VSCode 里做模态编辑。
+配置支持通过 [VSCode Neovim](https://github.com/vscode-neovim/vscode-neovim) 在 VS Code 里做模态编辑。
 
-> Neovim 对 Jupyter Notebook 的支持不太行，只能用 VSCode。
+> Neovim 对 Jupyter Notebook 的支持不太行，只能用 VS Code。
 > 但是没有 nvim 的模态编辑以及 `flash.nvim` 插件，会死。
 
 #### 配置步骤
 
-1. 在 VSCode 插件市场安装 `VSCode Neovim`。
+1. 在 VS Code 插件市场安装 `VSCode Neovim`。
 
-2. VSCode 的 `settings.json` 里增加如下配置：
+2. 在 VS Code 的 `settings.json` 里添加如下配置：
 
    ```json
    {
@@ -160,12 +160,12 @@ cargo binstall tree-sitter-cli # with cargo-binstall
    }
    ```
 
-3. 再配置亿些 VSCode 的快捷键，与 nvim 对齐，减少认知负担，参考我的 [keybindings.json](https://github.com/RicardoRyn/nvim/blob/main/docs/Code/keybindings.json)。
-   另有 VSCode 专属的键位在下面的 [VSCode 键位](#vscode-键位) 里。
+3. 再配置一些 VS Code 快捷键，与 nvim 对齐，减少认知负担。可以参考我的 [keybindings.json](https://github.com/RicardoRyn/nvim/blob/main/docs/Code/keybindings.json)。
+   VS Code 专属的快捷键见下文的 [VS Code 键位](#vscode-键位)。
 
-#### VSCode 里能用的插件
+#### VS Code 里能用的插件 {#vscode-里能用的插件}
 
-大多数 nvim 插件在 VSCode 中都不会启用，只有下面这些编辑类插件才会照常工作：
+大多数 nvim 插件在 VS Code 中都不会启用，只有下面这些编辑类插件才会照常工作：
 
 - **flash.nvim**：光标快速跳转（**为了这碟醋**）
 - **mini.ai**：更强的文本对象
@@ -177,7 +177,7 @@ cargo binstall tree-sitter-cli # with cargo-binstall
 - **mini.splitjoin**：代码的拆分与合并
 - **mini.statuscolumn**：自定义 statuscolumn（signs、fold、行号）
 - **mini.surround**：快速增删改包围符
-- **nvim-treesitter-textobjects**：基于 treesitter 的文本对象
+- **nvim-treesitter-textobjects**：基于 Tree-sitter 的文本对象
 
 ## 项目结构
 
@@ -233,7 +233,7 @@ cargo binstall tree-sitter-cli # with cargo-binstall
 ## 键位
 
 > [!WARNING]
-> **以下键位可能过时，最新键位见[配置仓库](https://github.com/RicardoRyn/nvim)。**
+> **以下键位可能过时，最新键位见 [配置仓库](https://github.com/RicardoRyn/nvim)。**
 
 Leader 是 `<Space>`，local leader 是 `\`。
 
@@ -444,11 +444,11 @@ Leader 是 `<Space>`，local leader 是 `\`。
 
 - `jk`：退出插入模式
 - `xx`：flash 跳转
-- `X`：flash treesitter 搜索
+- `X`：flash Tree-sitter 搜索
 - `xw` / `xr`：跳到光标下的词 / 恢复上次搜索
 - `xh` / `xl`：跳到词首 / 词尾
 - `xj` / `xk`：跳到下一行 / 上一行
-- `r` / `R`（operator-pending）：远端 flash / treesitter 搜索
+- `r` / `R`（operator-pending）：远端 flash / Tree-sitter 搜索
 - `Ctrl+s`（命令行）：开关 flash 搜索
 - `;` / `,`：重复上一次文本对象移动
 - `Shift+h` / `Shift+l`：上一个 / 下一个 buffer
@@ -483,7 +483,7 @@ Leader 是 `<Space>`，local leader 是 `\`。
 
 - `Ctrl+/`：打开终端
 
-### VSCode 键位
+### VS Code 键位 {#vscode-键位}
 
 <details>
 <summary> 展开看全部 </summary>
@@ -517,23 +517,23 @@ Leader 是 `<Space>`，local leader 是 `\`。
 **移动与导航**
 
 - `xx`：flash 跳转
-- `X`：flash treesitter 搜索
+- `X`：flash Tree-sitter 搜索
 - `xw` / `xr`：跳到光标下的词 / 恢复上次搜索
 - `xh` / `xl`：跳到词首 / 词尾
 - `xj` / `xk`：跳到下一行 / 上一行
 - `Shift+h`：上一个 buffer
 - `Shift+l`：下一个 buffer
-- `Ctrl+h` / `Ctrl+l`：左右切换窗口（VSCode 的 keybindings 里也接了）
+- `Ctrl+h` / `Ctrl+l`：左右切换窗口（VS Code 的 keybindings 里也接了）
 - `Ctrl+o` / `Ctrl+i`：后退 / 前进
-- `]d` / `[d`：VSCode 原本映射为下一个 / 上一个诊断；nvim-treesitter-textobjects 设置好之后，改为跳到下一个 / 上一个条件语句开头
-- `]D` / `[D`：下一个 / 上一个条件语句结尾（treesitter）
+- `]d` / `[d`：VS Code 原本映射为下一个 / 上一个诊断；nvim-treesitter-textobjects 设置好之后，改为跳到下一个 / 上一个条件语句开头
+- `]D` / `[D`：下一个 / 上一个条件语句结尾（Tree-sitter）
 - `za`：开关折叠
 
 **编辑**
 
 - `u` / `Ctrl+r`：撤销 / 重做
 - `Ctrl+d` / `Ctrl+u`：光标下移 / 上移 5 行
-- `Ctrl+y`：接受行内建议（VSCode 原生）
+- `Ctrl+y`：接受行内建议（VS Code 原生）
 
 **文本对象**
 
@@ -576,7 +576,7 @@ NVIM_APPNAME=nvim-rr nvim
 
 首次启动之后：
 
-1. 打开 `:Mason`，确认 `plugin/mason_nvim.lua` 里列出的语言服务器、格式化和调试适配器正在自动安装；
+1. 打开 `:Mason`，确认 `plugin/mason_nvim.lua` 里列出的语言服务器、格式化工具和调试适配器正在自动安装；
 2. 装完跑一遍 `:checkhealth`，检查依赖和 LSP 是否正常；
 3. 然后按自己的习惯改。
 

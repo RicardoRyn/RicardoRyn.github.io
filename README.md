@@ -15,8 +15,6 @@ brew install hugo dart-sass
 启动服务：
 
 ```bash
-brew install hugo dart-sass
-
 hugo server -D
 ```
 
@@ -117,12 +115,6 @@ math: true
 
 正文里的美元符号（比如价格）要用 `\$` 转义，否则会被当成公式开头。
 
-## 发布
-
-推送后 GitHub Actions 会自动构建并发布。
-
-首次部署前需要在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-
 ## 视频压缩
 
 ```bash
@@ -138,3 +130,9 @@ for i in {1..5}; do
     demo${i}_con.mp4
 done
 ```
+
+## 发布
+
+推送后 GitHub Actions 会自动构建并发布。
+
+首次部署前需要在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。

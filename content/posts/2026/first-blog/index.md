@@ -10,10 +10,10 @@ math: false
 ---
 
 几年前，我就动过搭建博客的念头。
-但技术不行，意愿也不够，这事始终只停在脑子里。
+但技术不行，意愿也不够，这事始终只停留在脑子里。
 
 如今借着 AI 的帮助，总算迈出了第一步。
-当务之急，是把 AI 的知识，装进自己的脑子里。
+当务之急是把 AI 的知识装进自己的脑子里。
 
 ## 三要素
 
@@ -21,7 +21,7 @@ math: false
 
 1. **Hugo**：把 `content/` 里的 Markdown 文件变成网页。
 2. **themes**：决定网页长什么样。本站用的是 `hugo-blog-awesome`。
-3. **GitHub Actions 和 Pages**：`push` 之后，Github 自动跑 Hugo，把结果发布上线。
+3. **GitHub Actions 和 Pages**：`push` 之后，GitHub 自动跑 Hugo，把结果发布上线。
 
 ```bash
 brew install hugo
@@ -30,7 +30,7 @@ brew tap dart-lang/dart
 brew install sass/sass/sass
 ```
 
-没有数据库，服务器依赖 Github。
+博客不需要数据库，生成的静态网页托管在 GitHub Pages 上。
 
 ## 开启新篇章
 
@@ -39,21 +39,22 @@ hugo new content posts/my-next-post/index.md
 hugo server -D
 ```
 
-也可以手动创建 markdown 文件。
+也可以手动创建 Markdown 文件。
 
-第二条命令会在本地启动预览服务，打开 <http://localhost:1313/> 预览，修改保存后自动刷新。
+第二条命令会在本地启动预览服务。
+打开 <http://localhost:1313/> 就能预览，保存修改后页面会自动刷新。
 
 ## Markdown 就好
 
 主题自带样式，直接写 Markdown 即可。
 
-无序列表
+无序列表：
 
 - 条目 1
 - 条目 2
   - 嵌套条目
 
-有序列表:
+有序列表：
 
 1. 第一条
 2. 第二条
