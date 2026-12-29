@@ -4,6 +4,30 @@
 
 站点地址：https://ricardoryn.github.io/
 
+## 本地预览
+
+安装框架：
+
+```bash
+brew install hugo dart-sass
+```
+
+启动服务：
+
+```bash
+brew install hugo dart-sass
+
+hugo server -D
+```
+
+预览：<http://localhost:1313/>
+
+检查正式构建有没有报错：
+
+```bash
+hugo build --gc --minify
+```
+
 ## 目录说明
 
 | 路径                                                            | 作用                                           |
@@ -37,20 +61,6 @@
 手动选择浅色或深色后，浏览器会记住该选择。
 
 三个图标分别是 `sun-moon.svg`（跟随系统）、`sun.svg`（浅色）和 `moon.svg`（深色），均位于 `assets/icons/theme/`，不依赖 Nerd Fonts。
-
-## 本地预览
-
-```bash
-hugo server -D
-```
-
-预览：<http://localhost:1313/>
-
-检查正式构建有没有报错：
-
-```bash
-hugo build --gc --minify
-```
 
 ## 新建post
 
@@ -113,18 +123,18 @@ math: true
 
 首次部署前需要在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
 
-## 视频转换
+## 视频压缩
 
 ```bash
-ffmpeg -i demo.mov \
-  -c:v libx264 -crf 23 -preset slow \
-  -pix_fmt yuv420p \
-  -c:a aac -b:a 128k \
-  -movflags +faststart \
-  demo.mp4
-
-ffmpeg -i demo.mov \
-  -c:v libvpx-vp9 -crf 30 -b:v 0 \
-  -c:a libopus -b:a 128k \
-  demo.webm
+for i in {1..5}; do
+  ffmpeg -i demo${i}.mp4 \
+    -vf "scale=1440:-2:flags=lanczos,fps=24" \
+    -c:v libx264 \
+    -preset slow \
+    -crf 23 \
+    -pix_fmt yuv420p \
+    -movflags +faststart \
+    -an \
+    demo${i}_con.mp4
+done
 ```
